@@ -25,6 +25,7 @@ class ProjectController extends Controller
 
     public function show(Project $project)
     {
+        $project->load(['klien', 'bids.developer', 'rating']);
         $project->load(['klien', 'bids.developer']);
 
         $user = auth()->user();
@@ -60,6 +61,7 @@ class ProjectController extends Controller
         return redirect()->route('dashboard')
         ->with('status', 'Proyek berhasil dipasang.');
     }
+
 }
 
 //NIM: 252410102073

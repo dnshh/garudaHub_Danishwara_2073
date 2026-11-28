@@ -35,7 +35,6 @@
 @elseif(!auth()->check() && $isOpen)
     <div class="card"><p><a href="{{ route('login') }}">Masuk</a> sebagai developer untuk mengajukan penawaran.</p></div>
 @endif
-@endsection
 
 @if ($project->status === 'ditutup')
     @if ($project->rating)
@@ -60,3 +59,4 @@
         </div>
     @endif
 @endif
+@endsection

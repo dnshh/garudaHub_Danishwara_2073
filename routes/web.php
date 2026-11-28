@@ -6,6 +6,7 @@ use App\Http\Controllers\BidController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RatingController;
 
 Route::get('/', [ProjectController::class, 'index'])->name('projects.index');
 
@@ -29,6 +30,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
     Route::post('/projects/{project}/bids', [BidController::class, 'store'])->name('projects.bids.store');
     Route::post('/projects/{project}/bids/{bid}/pick', [BidController::class, 'pick'])->name('projects.bids.pick');
+
+    Route::post('/projects/{project}/rating', [RatingController::class, 'store'])
+        ->middleware('role:klien')
+        ->name('projects.rating.store');
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -39,7 +44,3 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 });
 
 Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
-
-Route::post('/projects/{project}/rating', [RatingController::class, 'store'])
-    ->middleware('role:klien')
-    ->name('projects.rating.store');
