@@ -24,3 +24,7 @@ Route::post('/projects/{project}/bids', fn () => abort(501))->middleware('auth')
 Route::post('/projects/{project}/bids/{bid}/pick', fn () => abort(501))->middleware('auth')->name('projects.bids.pick');
 
 Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
+
+Route::post('/projects/{project}/rating', [RatingController::class, 'store'])
+    ->middleware('role:klien')
+    ->name('projects.rating.store');

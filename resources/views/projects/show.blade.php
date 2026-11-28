@@ -36,3 +36,27 @@
     <div class="card"><p><a href="{{ route('login') }}">Masuk</a> sebagai developer untuk mengajukan penawaran.</p></div>
 @endif
 @endsection
+
+@if ($project->status === 'ditutup')
+    @if ($project->rating)
+        <div class="card">
+            <h3>Rating developer</h3>
+            <p>{{ str_repeat('★', $project->rating->skor) }}{{ str_repeat('☆', 5 - $project->rating->skor) }} ({{ $project->rating->skor }}/5)</p>
+            @if ($project->rating->ulasan)<p>{{ $project->rating->ulasan }}</p>@endif
+        </div>
+    @elseif ($isOwner)
+        <div class="card">
+            <h3>Beri rating untuk developer pemenang</h3>
+            <form method="POST" action="{{ route('projects.rating.store', $project) }}">
+                @csrf
+                <label for="skor">Skor</label>
+                <select id="skor" name="skor" required>
+                    @for ($i = 5; $i >= 1; $i--)<option value="{{ $i }}">{{ $i }}</option>@endfor
+                </select>
+                <label for="ulasan">Ulasan (opsional)</label>
+                <textarea id="ulasan" name="ulasan" maxlength="500">{{ old('ulasan') }}</textarea>
+                <button type="submit">Kirim rating</button>
+            </form>
+        </div>
+    @endif
+@endif

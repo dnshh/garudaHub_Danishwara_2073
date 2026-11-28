@@ -37,4 +37,6 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function ratingsReceived() { return $this->hasMany(Rating::class, 'developer_id'); }
 }

@@ -22,4 +22,6 @@ class Project extends Model
     protected $attributes = [
         'is_winner' => 'boolean',
     ];
+
+    public function rating() { return $this->hasOne(Rating::class); }
 }
